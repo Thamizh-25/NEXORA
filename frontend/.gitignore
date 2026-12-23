@@ -1,42 +1,29 @@
 
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 # Dependencies
 node_modules/
-frontend/node_modules/
-backend/node_modules/
-
-# Build files
-dist/
-dist-ssr/
-frontend/dist/
-backend/dist/
-
-# Local files
-*.local
+**/node_modules/
 
 # Environment variables and secrets
 .env
 .env.*
+**/.env
+**/.env.*
 !.env.example
 
-# Registered user data
+# Local user data
 backend/users.json
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea/
+# Build files
+dist/
+**/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# Editor files
+.vscode/
