@@ -1,249 +1,305 @@
 # ⚡ NEXORA — Think Beyond. Move Forward.
 
-\<p align="center">
-&#x20; \<strong>A Modern Full-Stack Authentication Platform\</strong>
-\</p>
+### A Modern Full-Stack Authentication Platform
 
-\<p align="center">
-&#x20; A clean, responsive and secure account registration and login experience built with React, Node.js, Express and Supabase PostgreSQL.
-\</p>
+A modern, responsive and user-friendly authentication application built using **React, Node.js, Express.js and Supabase PostgreSQL**.
 
-\<p align="center">
-&#x20; \<a href="[https://nexora-ten-self.vercel.app/](https://nexora-ten-self.vercel.app/)">🌐 Live Application\</a> •
-&#x20; \<a href="[https://github.com/Thamizh-25/NEXORA](https://github.com/Thamizh-25/NEXORA)">💻 GitHub Repository\</a>
-\</p>
+🌐 **[Live Application](https://nexora-ten-self.vercel.app/)** · 💻 **[GitHub Repository](https://github.com/Thamizh-25/NEXORA)**
 
 ---
 
 ## 📌 Table of Contents
 
-- [Overview](#-overview)
-- [Live Demo](#-live-demo)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Technology Stack](#-technology-stack)
-- [System Architecture](#-system-architecture)
-- [Project Structure](#-project-structure)
-- [Database Design](#-database-design)
-- [API Documentation](#-api-documentation)
-- [Installation and Setup](#-installation-and-setup)
-- [Environment Configuration](#-environment-configuration)
-- [Running the Application](#-running-the-application)
-- [Deployment](#-deployment)
-- [Security](#-security)
-- [Future Enhancements](#-future-enhancements)
-- [Useful Resources](#-useful-resources)
-- [Author](#-author)
+1. [Project Overview](#-project-overview)
+2. [Project Objectives](#-project-objectives)
+3. [Live Application](#-live-application)
+4. [Features](#-features)
+5. [Screenshots](#-screenshots)
+6. [Technology Stack](#-technology-stack)
+7. [System Architecture](#-system-architecture)
+8. [Project Structure](#-project-structure)
+9. [Database Design](#-database-design)
+10. [API Documentation](#-api-documentation)
+11. [Application Workflow](#-application-workflow)
+12. [Installation and Setup](#-installation-and-setup)
+13. [Environment Configuration](#-environment-configuration)
+14. [Running the Application](#-running-the-application)
+15. [Deployment](#-deployment)
+16. [Security](#-security)
+17. [Testing](#-testing)
+18. [Future Enhancements](#-future-enhancements)
+19. [Useful Resources](#-useful-resources)
+20. [Author](#-author)
 
 ---
 
-## 🚀 Overview
+## 🚀 Project Overview
 
-**NEXORA** is a full-stack web application designed to provide a modern and user-friendly authentication experience.
+**NEXORA** is a full-stack web application that provides a modern account registration and login experience.
 
-The application allows users to create an account, securely store their credentials, sign in using their registered email address and password, and access a personalized dashboard.
+The application allows users to:
 
-NEXORA combines a responsive React frontend with a Node.js and Express backend. Supabase PostgreSQL provides persistent user data storage, while bcryptjs protects passwords through hashing.
+- Create a new account using their name, email address and password.
+- Sign in using their registered credentials.
+- Receive validation messages for incorrect or incomplete inputs.
+- Access a personalized dashboard after successful authentication.
+- View their account information.
+- Log out of their current session.
 
-The project focuses on understanding how frontend and backend technologies communicate, how REST APIs process authentication requests, and how a cloud-hosted relational database can be integrated into a web application.
+The frontend is developed using React and Vite, while the backend is powered by Node.js and Express.js. Supabase PostgreSQL provides cloud database functionality, and bcryptjs is used to hash passwords before they are stored.
+
+The application features a premium dark interface with neon green and red accents, responsive layouts and interactive UI components.
 
 ### 🎯 Project Objective
 
-To develop a complete authentication application that demonstrates:
+The primary objective is to develop a complete authentication application that demonstrates practical knowledge of:
 
 - Frontend development using React.
-- Backend development using Node.js and Express.
+- Backend development using Node.js and Express.js.
 - REST API development and integration.
-- User registration and login functionality.
-- Password hashing and database storage.
+- Form handling and client-side validation.
+- User registration and login.
+- Password hashing and verification.
 - PostgreSQL database connectivity.
-- Cloud deployment of frontend and backend services.
+- Frontend and backend deployment.
 
 ---
 
-## 🌐 Live Demo
+## 🎯 Project Objectives
 
-| Component          | Link                                                                         |
-| ------------------ | ---------------------------------------------------------------------------- |
-| Live Frontend      | [https://nexora-ten-self.vercel.app/](https://nexora-ten-self.vercel.app/)   |
-| GitHub Repository  | [https://github.com/Thamizh-25/NEXORA](https://github.com/Thamizh-25/NEXORA) |
-| Backend Deployment | Add your Render service URL here                                             |
-| Database           | Supabase PostgreSQL                                                          |
+The project was developed to achieve the following objectives:
 
-**Note:** The backend deployment URL should be added after confirming the public Render service URL. The frontend and backend must be configured to communicate with each other in production.
+1. Design an attractive and responsive authentication interface.
+2. Implement user registration with appropriate validation.
+3. Develop a backend using Express.js.
+4. Connect the frontend and backend using Axios.
+5. Store user information in a PostgreSQL database.
+6. Protect stored passwords using bcryptjs.
+7. Implement login authentication.
+8. Redirect authenticated users to a dashboard.
+9. Provide logout functionality.
+10. Deploy the application using cloud hosting platforms.
+
+---
+
+## 🌐 Live Application
+
+| Component | Link |
+|---|---|
+| Live Frontend | [NEXORA Web Application](https://nexora-ten-self.vercel.app/) |
+| GitHub Repository | [NEXORA Source Code](https://github.com/Thamizh-25/NEXORA) |
+| Frontend Hosting | [Vercel](https://vercel.com/) |
+| Backend Hosting | [Render](https://render.com/) |
+| Database Hosting | [Supabase](https://supabase.com/) |
+
+**Note:** The public Render backend URL can be added here once confirmed. The frontend must be configured to use that deployed backend URL for production API requests.
 
 ---
 
 ## ✨ Features
 
-### 🔐 User Authentication
+### 🔐 1. User Registration
 
-- Create a new account using name, email and password.
-- Sign in using registered credentials.
-- Password confirmation during registration.
-- Duplicate email detection.
-- Secure password hashing using bcryptjs.
-- User information retrieved from PostgreSQL.
+- Create an account using full name, email and password.
+- Confirm password before submitting registration.
+- Validate all required fields.
+- Check email address format.
+- Enforce a minimum password length of six characters.
+- Prevent duplicate email registrations.
+- Store passwords as bcrypt hashes.
 
-### ✅ Input Validation
+### 🔑 2. User Login
 
-- Prevents empty form submissions.
-- Validates email address format.
-- Enforces a minimum password length of six characters.
-- Validates password confirmation.
-- Restricts excessively long names.
-- Displays meaningful validation and API error messages.
+- Sign in using registered email and password.
+- Validate user credentials on the backend.
+- Compare entered passwords with stored password hashes.
+- Display meaningful success and error messages.
+- Navigate to the dashboard after successful login.
 
-### 🖥️ Personalized Dashboard
+### ✅ 3. Form Validation
 
-- Displays the authenticated user's name.
-- Displays registered email information.
-- Provides a welcome message.
-- Includes dashboard status cards.
-- Supports logout functionality.
+The application includes validation for:
 
-### 🎨 Modern User Interface
+- Empty input fields.
+- Invalid email addresses.
+- Passwords shorter than six characters.
+- Password confirmation mismatches.
+- Duplicate email addresses.
+- Invalid login credentials.
+- API and server errors.
+
+### 🖥️ 4. Personalized Dashboard
+
+After successful login, users are redirected to their dashboard.
+
+Dashboard features include:
+
+- Personalized welcome message.
+- Display of the registered user's name.
+- Display of the user's email address.
+- Workspace information card.
+- System status card.
+- User profile section.
+- Logout functionality.
+
+### 🎨 5. Modern User Interface
 
 - Premium dark-themed design.
 - Neon green and red accent colors.
-- Responsive layout for different screen sizes.
+- Responsive page layout.
+- Interactive sign-in and registration tabs.
 - Password visibility toggle.
-- Interactive registration and login tabs.
-- Loading states and success/error feedback.
-- Modern icons powered by Lucide React.
+- Modern Lucide icons.
+- Loading indicators.
+- Success and error feedback.
+- Clean typography and visual hierarchy.
 
-### ☁️ Cloud Integration
+### ☁️ 6. Cloud Integration
 
-- Supabase PostgreSQL for persistent data storage.
-- Vercel for frontend hosting.
-- Render for backend hosting.
+- Supabase PostgreSQL database.
+- Vercel frontend hosting.
+- Render backend hosting.
+- GitHub source code management.
 
 ---
 
 ## 🖼️ Screenshots
 
-Add screenshots of your actual application in the `screenshots` folder.
+The following screenshots can be added to document the application's interface.
 
-Suggested screenshots:
+Create a folder named `screenshots` in the project root and place your actual application screenshots inside it.
 
-| Screenshot      | Description                        |
-| --------------- | ---------------------------------- |
-| `login.png`     | NEXORA login interface             |
-| `register.png`  | New account registration interface |
-| `dashboard.png` | Personalized dashboard             |
-| `mobile.png`    | Responsive mobile interface        |
+| Screenshot | Description |
+|---|---|
+| `login.png` | NEXORA sign-in interface |
+| `register.png` | New account registration interface |
+| `dashboard.png` | Personalized user dashboard |
+| `mobile.png` | Responsive mobile interface |
 
-Once the screenshots are added, display them here using:
+### Login Interface
 
-```md
 ![NEXORA Login](screenshots/login.png)
+
+### Registration Interface
+
 ![NEXORA Registration](screenshots/register.png)
+
+### Dashboard
+
 ![NEXORA Dashboard](screenshots/dashboard.png)
-```
+
+*Replace these image paths with your actual screenshots. The images will appear after you upload the corresponding files to GitHub.*
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Frontend
+### Frontend Technologies
 
-| Technology       | Purpose                             |
-| ---------------- | ----------------------------------- |
-| React.js         | Building the user interface         |
-| Vite             | Frontend development and build tool |
-| JavaScript       | Application logic                   |
-| CSS3             | Styling and responsive design       |
-| Axios            | HTTP requests to the backend        |
-| React Router DOM | Navigation and route management     |
-| Lucide React     | Icons and visual elements           |
+| Technology | Purpose |
+|---|---|
+| React.js | Building reusable UI components |
+| Vite | Frontend development and build tool |
+| JavaScript | Application logic |
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layouts |
+| Axios | HTTP communication with backend APIs |
+| React Router DOM | Page navigation and routing |
+| Lucide React | Icons and visual elements |
 
-### Backend
+### Backend Technologies
 
-| Technology | Purpose                                      |
-| ---------- | -------------------------------------------- |
-| Node.js    | JavaScript runtime                           |
-| Express.js | Backend server and REST APIs                 |
-| PostgreSQL | Relational database                          |
-| Supabase   | Hosted PostgreSQL database                   |
-| pg         | PostgreSQL database connectivity             |
-| bcryptjs   | Password hashing                             |
-| CORS       | Cross-origin request handling                |
-| dotenv     | Environment variable management              |
-| Nodemon    | Automatic backend restart during development |
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime environment |
+| Express.js | Backend server and REST API development |
+| PostgreSQL | Relational database |
+| Supabase | Hosted PostgreSQL database platform |
+| pg | PostgreSQL connectivity |
+| bcryptjs | Password hashing and verification |
+| CORS | Cross-origin request handling |
+| dotenv | Environment variable management |
+| Nodemon | Automatic backend restart during development |
 
-### Deployment
+### Development and Deployment Tools
 
-| Platform | Purpose                |
-| -------- | ---------------------- |
-| Vercel   | Frontend deployment    |
-| Render   | Backend deployment     |
-| Supabase | Cloud database hosting |
-| GitHub   | Source code management |
+| Tool | Purpose |
+|---|---|
+| Visual Studio Code | Code editor |
+| Git | Version control |
+| GitHub | Source code repository |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| Supabase Dashboard | Database management |
 
 ---
 
 ## 🏗️ System Architecture
 
-NEXORA follows a client-server architecture.
+NEXORA follows a client-server architecture in which the React frontend communicates with the Express backend through REST API requests.
 
 ```text
-                 ┌─────────────────────┐
-                 │       USER          │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   REACT FRONTEND    │
-                 │                     │
-                 │ Login / Register    │
-                 │ Form Validation     │
-                 │ Dashboard           │
-                 └──────────┬──────────┘
-                            │
-                     Axios HTTP Request
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   EXPRESS BACKEND   │
-                 │                     │
-                 │ POST /api/register  │
-                 │ POST /api/login     │
-                 │ Input Validation    │
-                 │ Password Hashing    │
-                 └──────────┬──────────┘
-                            │
-                     PostgreSQL Query
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │ SUPABASE POSTGRESQL │
-                 │                     │
-                 │     users table     │
-                 │                     │
-                 │ id                  │
-                 │ name                │
-                 │ email               │
-                 │ password            │
-                 │ created_at          │
-                 └─────────────────────┘
+                  ┌──────────────────────┐
+                  │         USER         │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │    REACT FRONTEND    │
+                  │                      │
+                  │   Login Interface    │
+                  │ Registration Form    │
+                  │   Form Validation    │
+                  │      Dashboard       │
+                  └──────────┬───────────┘
+                             │
+                       Axios Requests
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │   EXPRESS BACKEND    │
+                  │                      │
+                  │   POST /api/register │
+                  │    POST /api/login   │
+                  │                      │
+                  │   Input Validation  │
+                  │  Password Hashing   │
+                  │ Authentication Logic│
+                  └──────────┬───────────┘
+                             │
+                       Database Queries
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │ SUPABASE POSTGRESQL  │
+                  │                      │
+                  │     User Records     │
+                  │                      │
+                  │         ID           │
+                  │        Name          │
+                  │        Email         │
+                  │   Hashed Password    │
+                  └──────────────────────┘
 ```
 
-### How It Works
+### Architecture Explanation
 
-1. A user opens the NEXORA frontend.
-2. The user enters registration or login details.
-3. React validates the input.
-4. Axios sends the request to the Express backend.
-5. Express processes the request and validates the data.
-6. The backend communicates with Supabase PostgreSQL.
+1. The user interacts with the NEXORA React frontend.
+2. The frontend validates the registration or login form.
+3. Axios sends the user's information to the backend.
+4. Express receives and processes the API request.
+5. The backend validates the supplied information.
+6. The backend communicates with the Supabase PostgreSQL database.
 7. During registration, bcryptjs hashes the password before storage.
-8. During login, bcryptjs compares the entered password with the stored hash.
-9. The backend returns a success or error response.
-10. On successful login, the frontend stores the returned user information in session storage and navigates to the dashboard.
+8. During login, bcryptjs verifies the entered password against the stored hash.
+9. The backend returns a JSON response.
+10. The frontend displays the result and navigates to the dashboard after successful login.
 
 ---
 
 ## 📂 Project Structure
+
+The project is organized into separate frontend and backend directories.
 
 ```text
 NEXORA/
@@ -258,8 +314,10 @@ NEXORA/
 ├── frontend/
 │   ├── node_modules/
 │   ├── public/
+│   │
 │   ├── src/
 │   │   ├── assets/
+│   │   │
 │   │   ├── components/
 │   │   │   └── Login.jsx
 │   │   │
@@ -281,62 +339,74 @@ NEXORA/
 └── README.md
 ```
 
-**Folder responsibilities:**
+### Folder and File Responsibilities
 
-- `frontend/src/components/` — Reusable interface components.
-- `frontend/src/pages/` — Login and dashboard pages.
-- `frontend/src/App.jsx` — Application routing.
-- `frontend/src/App.css` — Main application styling.
-- `backend/server.js` — Express server, authentication routes and database connection.
-- `backend/.env` — Private database configuration.
-- `.gitignore` — Prevents sensitive files and unnecessary dependencies from being committed.
+**Backend**
+
+- `server.js` — Express server, database connectivity and authentication API routes.
+- `.env` — Private database connection details and environment configuration.
+- `package.json` — Backend dependencies and scripts.
+
+**Frontend**
+
+- `Login.jsx` — Registration and login component.
+- `LoginPage.jsx` — Main authentication page.
+- `Dashboard.jsx` — Dashboard displayed after successful login.
+- `App.jsx` — Application routes and navigation.
+- `App.css` — Main application styling.
+- `index.css` — Global styles and typography.
+- `main.jsx` — React application entry point.
+
+**Root Directory**
+
+- `.gitignore` — Excludes dependencies and sensitive files from Git.
+- `README.md` — Project documentation.
 
 ---
 
 ## 🗄️ Database Design
 
-NEXORA uses **Supabase PostgreSQL** as its cloud database.
+NEXORA uses **Supabase PostgreSQL** as its cloud-hosted relational database.
 
-### Database Table: `public.users`
+The database stores registered user information and supports account registration and login operations.
 
-| Column     | Data Type   | Description                         |
-| ---------- | ----------- | ----------------------------------- |
-| id         | BIGINT      | Primary key with automatic identity |
-| name       | VARCHAR(50) | User's full name                    |
-| email      | VARCHAR     | User's email address; unique        |
-| password   | TEXT        | Bcrypt-hashed password              |
-| created_at | TIMESTAMPTZ | Account creation timestamp          |
+### User Information
 
-### SQL Table Creation
+| Field | Description |
+|---|---|
+| ID | Unique user identifier |
+| Name | Registered user's full name |
+| Email | User's registered email address |
+| Password | Bcrypt-hashed password |
 
-If you need to recreate the table, execute the following SQL in the Supabase SQL Editor:
+### Database Operations
 
-```sql
-CREATE TABLE IF NOT EXISTS public.users (
-    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password TEXT NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-```
+**Registration**
 
-### Database Workflow
+1. Receive registration details.
+2. Validate the supplied information.
+3. Check whether the email address is already registered.
+4. Hash the password using bcryptjs.
+5. Store the user information in PostgreSQL.
+6. Return a registration success response.
 
-- Registration inserts a new user record.
-- Email addresses are stored in lowercase.
-- A unique constraint prevents duplicate accounts.
-- Passwords are stored as bcrypt hashes, not plain text.
-- Login retrieves the account using its email address.
-- The entered password is checked against the stored hash.
+**Login**
+
+1. Receive the registered email and password.
+2. Retrieve the matching user record.
+3. Compare the entered password with the stored password hash.
+4. Return an authentication response.
+5. Allow the frontend to navigate to the dashboard after successful login.
+
+**Important:** The exact table schema and SQL statements should match the implementation in `backend/server.js` and the existing Supabase database.
 
 ---
 
 ## 🔌 API Documentation
 
-The backend exposes REST API endpoints through Express.js.
+The backend provides REST API endpoints for registration and login.
 
-**Local API Base URL:**
+### Local API Base URL
 
 ```text
 http://localhost:5000
@@ -344,7 +414,13 @@ http://localhost:5000
 
 ### 1. Home Route
 
-**Endpoint:** `GET /`
+**Method:** `GET`
+
+**Endpoint:**
+
+```text
+/
+```
 
 Checks whether the backend server is running.
 
@@ -352,7 +428,6 @@ Example response:
 
 ```json
 {
-  "success": true,
   "message": "Welcome to NEXORA API!",
   "status": "Server is running"
 }
@@ -360,11 +435,17 @@ Example response:
 
 ### 2. User Registration
 
-**Endpoint:** `POST /api/register`
+**Method:** `POST`
+
+**Endpoint:**
+
+```text
+/api/register
+```
 
 Creates a new user account.
 
-Request body:
+**Request Body:**
 
 ```json
 {
@@ -374,7 +455,7 @@ Request body:
 }
 ```
 
-Successful response:
+**Successful Response:**
 
 ```json
 {
@@ -388,22 +469,28 @@ Successful response:
 }
 ```
 
-Possible HTTP status codes:
+**Possible HTTP Status Codes:**
 
-| Status | Meaning                      |
-| ------ | ---------------------------- |
-| 201    | Account created successfully |
-| 400    | Invalid or missing input     |
-| 409    | Email already registered     |
-| 500    | Internal server error        |
+| Status Code | Description |
+|---|---|
+| 201 | Account created successfully |
+| 400 | Missing or invalid input |
+| 409 | Email already registered |
+| 500 | Internal server error |
 
 ### 3. User Login
 
-**Endpoint:** `POST /api/login`
+**Method:** `POST`
+
+**Endpoint:**
+
+```text
+/api/login
+```
 
 Authenticates an existing user.
 
-Request body:
+**Request Body:**
 
 ```json
 {
@@ -412,7 +499,7 @@ Request body:
 }
 ```
 
-Successful response:
+**Successful Response:**
 
 ```json
 {
@@ -426,265 +513,393 @@ Successful response:
 }
 ```
 
-Possible HTTP status codes:
+**Possible HTTP Status Codes:**
 
-| Status | Meaning                   |
-| ------ | ------------------------- |
-| 200    | Login successful          |
-| 400    | Missing email or password |
-| 401    | Invalid credentials       |
-| 500    | Internal server error     |
+| Status Code | Description |
+|---|---|
+| 200 | Login successful |
+| 400 | Missing email or password |
+| 401 | Invalid login credentials |
+| 500 | Internal server error |
+
+---
+
+## 🔄 Application Workflow
+
+### User Registration Workflow
+
+```text
+        Open NEXORA
+             │
+             ▼
+     Select Create Account
+             │
+             ▼
+    Enter Name, Email and
+          Password
+             │
+             ▼
+      Frontend Validation
+             │
+       ┌─────┴─────┐
+       │           │
+     Invalid     Valid
+       │           │
+       ▼           ▼
+ Show Error    Send API Request
+                   │
+                   ▼
+             Express Backend
+                   │
+                   ▼
+             Check Existing
+                Account
+                   │
+              ┌────┴────┐
+              │         │
+           Exists    New User
+              │         │
+              ▼         ▼
+          Show Error  Hash Password
+                        │
+                        ▼
+                   Save User
+                        │
+                        ▼
+                 Registration
+                   Successful
+                        │
+                        ▼
+                  Return to Login
+```
+
+### User Login Workflow
+
+```text
+        Open NEXORA
+             │
+             ▼
+       Select Sign In
+             │
+             ▼
+      Enter Email and
+          Password
+             │
+             ▼
+      Frontend Validation
+             │
+             ▼
+       Send Login Request
+             │
+             ▼
+       Express Backend
+             │
+             ▼
+       Retrieve User
+             │
+             ▼
+       Verify Password
+             │
+        ┌────┴────┐
+        │         │
+      Invalid   Valid
+        │         │
+        ▼         ▼
+    Show Error  Return Success
+                  Response
+                     │
+                     ▼
+                Store User
+                Information
+                     │
+                     ▼
+               Open Dashboard
+                     │
+                     ▼
+                  Logout
+```
 
 ---
 
 ## 💻 Installation and Setup
 
-Follow these steps to run NEXORA on your local computer.
+Follow the instructions below to run NEXORA locally.
 
 ### Prerequisites
 
-Install the following tools:
+Install the following software:
 
 - [Node.js](https://nodejs.org/)
 - [npm](https://www.npmjs.com/)
 - [Git](https://git-scm.com/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- A [Supabase](https://supabase.com/) account
+- [Supabase Account](https://supabase.com/)
 
 ### Step 1: Clone the Repository
 
-Open your terminal and execute:
+Open a terminal and execute:
 
 ```bash
 git clone https://github.com/Thamizh-25/NEXORA.git
 ```
 
-Navigate to the project folder:
+Navigate to the project directory:
 
 ```bash
 cd NEXORA
 ```
 
-### Step 2: Configure the Backend
+### Step 2: Install Backend Dependencies
 
-Navigate to the backend folder:
+Navigate to the backend directory:
 
 ```bash
 cd backend
 ```
 
-Install the backend dependencies:
+Install the required packages:
 
 ```bash
 npm install
 ```
 
-Create a `.env` file inside the `backend` folder.
+### Step 3: Configure Supabase
 
-Add your Supabase PostgreSQL connection string:
+1. Open the [Supabase Dashboard](https://supabase.com/dashboard).
+2. Open the NEXORA project.
+3. Navigate to the database connection settings.
+4. Obtain the PostgreSQL connection details.
+5. Configure the database connection in the backend environment file.
+
+### Step 4: Configure Backend Environment Variables
+
+Create a `.env` file inside the `backend` directory.
+
+Add the required configuration:
 
 ```env
 DATABASE_URL=your_supabase_postgresql_connection_string
 PORT=5000
 ```
 
-**Important:** Replace the example value with your actual database connection string. Never upload this file to GitHub.
+Replace the example database connection string with your actual Supabase PostgreSQL connection string.
 
-### Step 3: Configure the Database
+**Never upload your `.env` file or database password to GitHub.**
 
-1. Open your [Supabase Dashboard](https://supabase.com/dashboard).
-2. Open your NEXORA project.
-3. Navigate to the SQL Editor.
-4. Create the `public.users` table using the SQL provided in the Database Design section.
-5. Verify that the table exists.
+### Step 5: Start the Backend
 
-### Step 4: Start the Backend
-
-Inside the `backend` folder, run:
+From the backend directory, execute:
 
 ```bash
 npm run dev
 ```
 
-Expected output:
-
-```text
-NEXORA Backend Server Started
-Server running on port 5000
-```
-
-The backend is now available at:
+The backend should start on:
 
 ```text
 http://localhost:5000
 ```
 
-### Step 5: Configure the Frontend
+### Step 6: Install Frontend Dependencies
 
-Open a second terminal.
+Open another terminal at the project root.
 
-Navigate to the frontend folder:
+Navigate to the frontend directory:
 
 ```bash
 cd frontend
 ```
 
-Install frontend dependencies:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-Make sure the frontend API requests point to the correct backend URL.
+### Step 7: Configure the Frontend API URL
 
-For local development, use:
+Make sure the Axios requests in the frontend point to the correct backend address.
+
+For local development:
 
 ```text
 http://localhost:5000
 ```
 
-For production, configure the frontend to use the deployed Render backend URL.
+For the deployed application, use the public Render backend URL.
 
-### Step 6: Start the Frontend
+### Step 8: Start the Frontend
 
-Run:
+From the frontend directory, execute:
 
 ```bash
 npm run dev
 ```
 
-Vite will display the local development URL, normally:
+Vite will provide a local development URL, normally:
 
 ```text
 http://localhost:5173
 ```
 
-Open this address in your browser.
+Open the URL in your browser.
 
-🎉 **NEXORA is ready to use!**
+🎉 **NEXORA is now running locally!**
 
 ---
 
 ## ⚙️ Environment Configuration
 
-The backend uses environment variables to keep sensitive configuration outside the source code.
+The backend uses environment variables to manage configuration and sensitive information.
 
-### Backend `.env`
+### Backend Environment File
+
+File location:
+
+```text
+backend/.env
+```
+
+Example:
 
 ```env
-DATABASE_URL=your_supabase_database_connection_string
+DATABASE_URL=your_supabase_postgresql_connection_string
 PORT=5000
 ```
 
-| Variable     | Purpose                               |
-| ------------ | ------------------------------------- |
-| DATABASE_URL | Supabase PostgreSQL connection string |
-| PORT         | Backend server port                   |
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Supabase PostgreSQL connection string |
+| `PORT` | Backend server port |
 
-### Security Guidelines
+### Important Configuration Guidelines
 
-- Never commit `.env` files.
-- Never publish database passwords.
+- Keep `.env` files private.
+- Never commit database passwords.
 - Do not expose database credentials in frontend code.
-- Use hosting-provider environment settings for deployed secrets.
-- If a credential is accidentally exposed, rotate it immediately.
+- Configure production secrets through the hosting provider.
+- Rotate credentials immediately if they are accidentally exposed.
 
 ---
 
 ## ☁️ Deployment
 
-NEXORA uses separate hosting platforms for its frontend, backend and database.
+NEXORA uses separate cloud platforms for its frontend, backend and database.
 
-### Frontend — Vercel
+### 1. Frontend Deployment — Vercel
 
-The React frontend is deployed using Vercel.
+The React frontend is hosted on Vercel.
 
 **Live Application:**
 
 [https://nexora-ten-self.vercel.app/](https://nexora-ten-self.vercel.app/)
 
-Deployment platform:
+**Platform:**
 
 [https://vercel.com/](https://vercel.com/)
 
-### Backend — Render
+### 2. Backend Deployment — Render
 
-The Express backend is deployed using Render.
+The Node.js and Express backend is deployed using Render.
 
-Deployment platform:
+**Platform:**
 
 [https://render.com/](https://render.com/)
 
-Recommended backend configuration:
+Recommended Render configuration:
 
-| Setting        | Value         |
-| -------------- | ------------- |
-| Runtime        | Node.js       |
-| Root Directory | `backend`     |
-| Build Command  | `npm install` |
-| Start Command  | `npm start`   |
+| Setting | Value |
+|---|---|
+| Runtime | Node.js |
+| Root Directory | `backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
 
-Configure the following environment variables in Render:
+Configure the required environment variables in the Render dashboard.
 
 ```env
-DATABASE_URL=your_supabase_database_connection_string
+DATABASE_URL=your_supabase_postgresql_connection_string
 ```
 
-Render provides the `PORT` environment variable for the deployed service.
+Render provides the `PORT` environment variable to the deployed service.
 
-### Database — Supabase
+### 3. Database Hosting — Supabase
 
 The PostgreSQL database is hosted on Supabase.
 
-Dashboard:
+**Dashboard:**
 
 [https://supabase.com/dashboard](https://supabase.com/dashboard)
 
-### Production Configuration Checklist
+Supabase provides database management and PostgreSQL connectivity for the backend.
 
-- [ ] Backend is deployed successfully on Render.
-- [ ] Supabase connection works from the deployed backend.
-- [ ] Frontend uses the deployed backend URL.
-- [ ] Backend CORS allows the production frontend origin.
-- [ ] Render environment variables are configured.
-- [ ] Registration and login work on the live application.
-- [ ] Dashboard and logout work on the live application.
+### Production Deployment Checklist
 
-**Deployment note:** Render's free instances may spin down after inactivity. The first request after a period of inactivity can take longer while the service starts.
+- [ ] Frontend deployed successfully on Vercel.
+- [ ] Backend deployed successfully on Render.
+- [ ] Supabase database connection configured.
+- [ ] Production environment variables added.
+- [ ] Frontend configured with the deployed backend URL.
+- [ ] Backend CORS configured to allow the production frontend.
+- [ ] Account registration tested on the live application.
+- [ ] Login tested on the live application.
+- [ ] Dashboard navigation tested.
+- [ ] Logout functionality tested.
+
+**Deployment note:** Render free instances may spin down after inactivity. The first request after a period of inactivity can take longer while the service starts.
 
 ---
 
 ## 🔒 Security
 
-NEXORA includes basic security practices suitable for an academic authentication project.
+NEXORA implements basic security practices appropriate for an academic authentication project.
 
-### Implemented
+### Security Measures
 
-- Password hashing using bcryptjs.
-- Parameterized PostgreSQL queries to help prevent SQL injection.
-- Email uniqueness enforced by the database.
-- Server-side input validation.
-- Environment variables for database credentials.
-- CORS configuration for approved frontend origins.
-- Session storage for the current frontend user session.
+- **Password Hashing:** Passwords are hashed using bcryptjs before storage.
+- **Input Validation:** The application validates user input before processing requests.
+- **Duplicate Account Prevention:** Existing email addresses are checked during registration.
+- **Environment Variables:** Database credentials are stored outside the source code.
+- **CORS Configuration:** Cross-origin requests are controlled through backend configuration.
+- **Session Storage:** The frontend stores returned user information for the current browser session.
 
-### Current Project Limitations
+### Current Limitations
 
-This project is an academic demonstration, not a production-ready identity platform.
+NEXORA is an academic demonstration and is not intended to be a production-ready identity management system.
 
-- The frontend stores user information in `sessionStorage`.
-- Dashboard access is guarded by a frontend session check.
+- The frontend uses `sessionStorage` to retain user information.
+- Dashboard access uses a frontend route check.
 - There is currently no server-issued JWT or server-managed authentication session.
-- A frontend route guard alone does not provide secure server-side authorization.
+- A frontend route guard alone does not provide server-side authorization.
 - Password reset and email verification are not implemented.
 
-For production use, implement server-verified sessions or signed tokens, secure cookies, rate limiting, stronger authentication controls and server-side authorization.
+For production use, additional controls such as server-verified sessions, secure HTTP-only cookies, rate limiting and server-side authorization should be implemented.
+
+---
+
+## 🧪 Testing
+
+The following functional tests can be used to verify the application.
+
+| Test Case | Expected Result |
+|---|---|
+| Register with valid details | Account created successfully |
+| Register with an existing email | Duplicate email error |
+| Submit empty registration fields | Validation error |
+| Enter an invalid email | Email validation error |
+| Enter a password shorter than six characters | Password validation error |
+| Enter mismatched passwords | Password confirmation error |
+| Login with valid credentials | Dashboard opens |
+| Login with an incorrect password | Authentication error |
+| Login with an unregistered email | Account not found error |
+| Refresh the dashboard during an active session | Dashboard remains accessible |
+| Click Logout | User returns to login page |
 
 ---
 
 ## 🔮 Future Enhancements
 
-Potential improvements for future versions include:
+The following features can be considered for future versions:
 
 - Email verification.
 - Forgot password and password reset.
@@ -694,49 +909,63 @@ Potential improvements for future versions include:
 - Role-based access control.
 - Login attempt rate limiting.
 - Two-factor authentication.
-- Automated backend and frontend testing.
+- Automated frontend and backend testing.
 - Improved authentication monitoring.
 
 ---
 
 ## 📚 Useful Resources
 
-Official documentation and learning resources used for the project:
+The following official documentation and resources are useful for understanding the technologies used in NEXORA.
 
-| Resource                 | Link                                                                             |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| React Documentation      | [https://react.dev/](https://react.dev/)                                         |
-| Vite Documentation       | [https://vite.dev/](https://vite.dev/)                                           |
-| Node.js Documentation    | [https://nodejs.org/docs/](https://nodejs.org/docs/)                             |
-| Express Documentation    | [https://expressjs.com/](https://expressjs.com/)                                 |
-| PostgreSQL Documentation | [https://www.postgresql.org/docs/](https://www.postgresql.org/docs/)             |
-| Supabase Documentation   | [https://supabase.com/docs](https://supabase.com/docs)                           |
-| Axios Documentation      | [https://axios-http.com/docs/intro](https://axios-http.com/docs/intro)           |
-| React Router             | [https://reactrouter.com/](https://reactrouter.com/)                             |
-| bcryptjs                 | [https://www.npmjs.com/package/bcryptjs](https://www.npmjs.com/package/bcryptjs) |
-| Lucide Icons             | [https://lucide.dev/](https://lucide.dev/)                                       |
-| Git Documentation        | [https://git-scm.com/doc](https://git-scm.com/doc)                               |
-| GitHub Documentation     | [https://docs.github.com/](https://docs.github.com/)                             |
-| Vercel Documentation     | [https://vercel.com/docs](https://vercel.com/docs)                               |
-| Render Documentation     | [https://render.com/docs](https://render.com/docs)                               |
+| Resource | Link |
+|---|---|
+| React | [react.dev](https://react.dev/) |
+| Vite | [vite.dev](https://vite.dev/) |
+| JavaScript | [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript) |
+| Node.js | [nodejs.org](https://nodejs.org/) |
+| Express.js | [expressjs.com](https://expressjs.com/) |
+| PostgreSQL | [postgresql.org](https://www.postgresql.org/) |
+| Supabase | [supabase.com/docs](https://supabase.com/docs) |
+| Axios | [axios-http.com](https://axios-http.com/docs/intro) |
+| React Router | [reactrouter.com](https://reactrouter.com/) |
+| bcryptjs | [npmjs.com/package/bcryptjs](https://www.npmjs.com/package/bcryptjs) |
+| Lucide Icons | [lucide.dev](https://lucide.dev/) |
+| Git | [git-scm.com](https://git-scm.com/) |
+| GitHub | [docs.github.com](https://docs.github.com/) |
+| Vercel | [vercel.com/docs](https://vercel.com/docs) |
+| Render | [render.com/docs](https://render.com/docs) |
 
 ---
 
 ## 👨‍💻 Author
 
-**Thamizh Selvan C**
+### Thamizh Selvan C
 
 Computer Science and Engineering Student
 
-- GitHub: [https://github.com/Thamizh-25](https://github.com/Thamizh-25)
-- Project Repository: [https://github.com/Thamizh-25/NEXORA](https://github.com/Thamizh-25/NEXORA)
+**GitHub Profile:**  
+[https://github.com/Thamizh-25](https://github.com/Thamizh-25)
+
+**Project Repository:**  
+[https://github.com/Thamizh-25/NEXORA](https://github.com/Thamizh-25/NEXORA)
 
 ---
 
-## ⭐ Acknowledgement
+## 🙌 Acknowledgement
 
-NEXORA was developed as a full-stack academic project to gain practical experience in frontend development, backend API integration, database management, authentication and cloud deployment.
+NEXORA was developed as a full-stack academic project to gain practical experience in modern web development.
 
-The project demonstrates the integration of modern web technologies to build a functional and responsive authentication platform.
+The project provided hands-on experience with React, Node.js, Express.js, REST API integration, PostgreSQL database management, authentication workflows and cloud deployment.
 
-\<p align="center">   \<strong>⚡ NEXORA — Think Beyond. Move Forward.\</strong> \</p>
+It demonstrates how different web technologies can work together to build a functional, responsive and user-friendly application.
+
+---
+
+<p align="center">
+
+**⚡ NEXORA — Think Beyond. Move Forward.**
+
+*Built with passion. Designed for a smarter digital experience.*
+
+</p>
