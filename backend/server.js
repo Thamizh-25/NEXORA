@@ -8,13 +8,25 @@ require("dotenv").config();
 
 const app = express();
 
+// ========================================
+// MIDDLEWARE
+// ========================================
+
+const allowedOrigins = [
+    process.env.FRONTEND_URL || "https://nexora-ten-self.vercel.app",
+    "http://localhost:5173"
+];
+
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: allowedOrigins
 }));
 
 app.use(express.json());
 
-// JSON file storage
+// ========================================
+// JSON FILE STORAGE
+// ========================================
+
 const usersFile = path.join(__dirname, "users.json");
 
 // Read registered users
@@ -41,15 +53,22 @@ const saveUsers = (users) => {
     );
 };
 
-// Home API
+// ========================================
+// HOME / HEALTH CHECK API
+// ========================================
+
 app.get("/", (req, res) => {
     res.status(200).json({
+        success: true,
         message: "Welcome to NEXORA API!",
         status: "Server is running"
     });
 });
 
+// ========================================
 // REGISTER API
+// ========================================
+
 app.post("/api/register", async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -87,7 +106,6 @@ app.post("/api/register", async (req, res) => {
 
         const users = readUsers();
 
-        // Check whether email already exists
         const existingUser = users.find(
             user => user.email === trimmedEmail
         );
@@ -132,7 +150,10 @@ app.post("/api/register", async (req, res) => {
     }
 });
 
+// ========================================
 // LOGIN API
+// ========================================
+
 app.post("/api/login", async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -144,10 +165,12 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
+        const trimmedEmail = email.trim().toLowerCase();
+
         const users = readUsers();
 
         const user = users.find(
-            u => u.email === email.trim().toLowerCase()
+            u => u.email === trimmedEmail
         );
 
         if (!user) {
@@ -190,10 +213,13 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
-// Start server
+// ========================================
+// START SERVER
+// ========================================
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log("--------------------------------");
     console.log(" NEXORA Backend Server Started");
     console.log(` Server running on port ${PORT}`);
