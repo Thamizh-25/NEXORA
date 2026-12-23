@@ -16,6 +16,9 @@ import {
   LogIn
 } from "lucide-react";
 
+// Render backend URL
+const API_BASE_URL = "https://nexora-backend-h3or.onrender.com";
+
 function Login() {
   const navigate = useNavigate();
 
@@ -133,7 +136,7 @@ function Login() {
 
         // CREATE NEW ACCOUNT
         const response = await axios.post(
-          "http://localhost:5000/api/register",
+          `${API_BASE_URL}/api/register`,
           {
             name: formData.name.trim(),
             email: formData.email.trim(),
@@ -162,7 +165,7 @@ function Login() {
 
         // LOGIN EXISTING ACCOUNT
         const response = await axios.post(
-          "http://localhost:5000/api/login",
+          `${API_BASE_URL}/api/login`,
           {
             email: formData.email.trim(),
             password: formData.password
